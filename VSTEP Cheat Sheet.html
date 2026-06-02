@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSTEP Cheat Sheet – Fuu</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141418;
+    --border: #2a2a35;
+    --accent1: #b8ff57;
+    --accent2: #ff6b6b;
+    --accent3: #57c8ff;
+    --accent4: #ffca57;
+    --text: #e8e8f0;
+    --muted: #7a7a90;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 20px 16px 60px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 32px 0 28px;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent1);
+    margin: 0 auto 16px;
+  }
+  .header h1 {
+    font-size: clamp(26px, 6vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .header h1 span { color: var(--accent1); }
+  .header .sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .timer-badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+
+  /* GRID LAYOUT */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  @media(min-width: 600px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .full { grid-column: 1 / -1; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 18px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.green::after { background: var(--accent1); }
+  .card.red::after { background: var(--accent2); }
+  .card.blue::after { background: var(--accent3); }
+  .card.yellow::after { background: var(--accent4); }
+  .card.purple::after { background: #c57bff; }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card.green .card-label { color: var(--accent1); }
+  .card.red .card-label { color: var(--accent2); }
+  .card.blue .card-label { color: var(--accent3); }
+  .card.yellow .card-label { color: var(--accent4); }
+  .card.purple .card-label { color: #c57bff; }
+
+  .card h2 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  /* ITEMS */
+  .item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid transparent;
+  }
+  .item:last-child { margin-bottom: 0; }
+  .card.green .item { border-left-color: var(--accent1); }
+  .card.red .item { border-left-color: var(--accent2); }
+  .card.blue .item { border-left-color: var(--accent3); }
+  .card.yellow .item { border-left-color: var(--accent4); }
+  .card.purple .item { border-left-color: #c57bff; }
+
+  .item .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .item .phrase {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #fff;
+  }
+  .item .note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* TEMPLATE BLOCK */
+  .tpl {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.6;
+  }
+  .tpl .slot { color: var(--accent4); font-style: italic; }
+  .tpl .label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  /* PILL LIST */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* ESSAY TYPES */
+  .type-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    width: 20px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .type-name { font-weight: 700; flex: 1; }
+  .type-key {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* SPEAKING NOTES */
+  .sp-rule {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .sp-rule:last-child { border-bottom: none; }
+  .sp-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+    width: 22px;
+    text-align: center;
+  }
+
+  /* IDEA BANK */
+  .topic-row {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .topic-row .t-name {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .topic-row .t-ideas {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .topic-row .t-ideas span { color: var(--text); }
+
+  /* CONNECTORS */
+  .conn-group { margin-bottom: 10px; }
+  .conn-group .c-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 36px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+  }
+  .footer strong { color: var(--accent1); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>VSTEP <span>Cheat Sheet</span></h1>
+  <div class="sub">Fuu · Thi ngày 4/6 lúc 13:00</div>
+  <div class="timer-badge">⏰ ~42 GIỜ CÒN LẠI</div>
+</div>
+
+<div class="grid">
+
+  <!-- ESSAY TYPES -->
+  <div class="card green full">
+    <div class="card-label">✍️ Writing · Task 2</div>
+    <h2>5 Dạng Essay VSTEP</h2>
+    <div class="type-row"><div class="type-num">01</div><div class="type-name">Opinion Essay</div><div class="type-key">Do you agree or disagree?</div></div>
+    <div class="type-row"><div class="type-num">02</div><div class="type-name">Argumentative Essay</div><div class="type-key">Discuss both sides + opinion</div></div>
+    <div class="type-row"><div class="type-num">03</div><div class="type-name">Problem-Solution Essay</div><div class="type-key">What are causes / solutions?</div></div>
+    <div class="type-row"><div class="type-num">04</div><div class="type-name">Advantages-Disadvantages</div><div class="type-key">What are pros / cons?</div></div>
+    <div class="type-row"><div class="type-num">05</div><div class="type-name">Cause-Effect Essay</div><div class="type-key">Causes + how it affects?</div></div>
+  </div>
+
+  <!-- INTRO TEMPLATE -->
+  <div class="card yellow full">
+    <div class="card-label">📝 Intro — Công thức điền vào</div>
+    <h2>Mở Bài (4–5 câu)</h2>
+    <div class="tpl">
+      <span class="label">① Hook — bối cảnh</span>
+      Nowadays / In recent years, <span class="slot">[TOPIC]</span> has become a subject of considerable debate.
+    </div>
+    <div class="tpl">
+      <span class="label">② Tầm quan trọng</span>
+      This issue is interesting / relevant / important because <span class="slot">[vì sao quan trọng]</span>.
+    </div>
+    <div class="tpl">
+      <span class="label">③ Viewpoint đối lập</span>
+      Some people may argue / believe that <span class="slot">[ý kiến kia]</span>.
+    </div>
+    <div class="tpl">
+      <span class="label">④ Quan điểm bản thân</span>
+      However, in my opinion / from my perspective, <span class="slot">[quan điểm của mình]</span>.
+    </div>
+    <div class="tpl">
+      <span class="label">⑤ Thesis statement</span>
+      This essay will discuss / explore / analyse <span class="slot">[TOPIC]</span>.
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="card blue">
+    <div class="card-label">📝 Body Paragraph</div>
+    <h2>Công Thức Đoạn Thân</h2>
+    <div class="item">
+      <span class="tag">① topic sentence</span>
+      <span class="phrase">Firstly / Secondly, it is undeniable that...</span>
+      <div class="note">Nêu ý chính của đoạn</div>
+    </div>
+    <div class="item">
+      <span class="tag">② explain</span>
+      <span class="phrase">This means that... / In other words...</span>
+      <div class="note">Giải thích tại sao</div>
+    </div>
+    <div class="item">
+      <span class="tag">③ example</span>
+      <span class="phrase">For example / For instance,...</span>
+      <div class="note">Ví dụ cụ thể</div>
+    </div>
+    <div class="item">
+      <span class="tag">④ concluding</span>
+      <span class="phrase">Therefore, it is clear that...</span>
+      <div class="note">Chốt lại ý đoạn</div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="card purple">
+    <div class="card-label">📝 Conclusion</div>
+    <h2>Kết Bài (2–3 câu)</h2>
+    <div class="item">
+      <span class="tag">① restate</span>
+      <span class="phrase">In short / In conclusion, there are several [causes/benefits] of [TOPIC]: X, Y, Z.</span>
+    </div>
+    <div class="item">
+      <span class="tag">② suggestion / prediction</span>
+      <span class="phrase">Therefore, we should... / If..., [TOPIC] will...</span>
+    </div>
+    <div class="item">
+      <span class="tag">⚠️ KHÔNG làm</span>
+      <span class="phrase" style="color:var(--accent2)">Đừng thêm ý mới trong kết bài!</span>
+    </div>
+  </div>
+
+  <!-- CAUSE EFFECT WORDS -->
+  <div class="card red">
+    <div class="card-label">🔗 Cause-Effect · Từ nối</div>
+    <h2>Diễn đạt Nguyên Nhân</h2>
+    <div class="pills">
+      <div class="pill">caused by</div>
+      <div class="pill">stems from</div>
+      <div class="pill">is driven by</div>
+      <div class="pill">is due to</div>
+      <div class="pill">a leading cause</div>
+      <div class="pill">primarily due to</div>
+    </div>
+    <h2 style="margin-top:14px">Diễn đạt Kết Quả</h2>
+    <div class="pills">
+      <div class="pill">cause</div>
+      <div class="pill">lead to</div>
+      <div class="pill">result in</div>
+      <div class="pill">trigger</div>
+      <div class="pill">contribute to</div>
+      <div class="pill">bring about</div>
+      <div class="pill">generate</div>
+    </div>
+  </div>
+
+  <!-- OPINION PHRASES -->
+  <div class="card green">
+    <div class="card-label">💬 Phrases · Ý kiến</div>
+    <h2>Diễn đạt Quan Điểm</h2>
+    <div class="item"><span class="phrase">I think,</span></div>
+    <div class="item"><span class="phrase">In my opinion,</span></div>
+    <div class="item"><span class="phrase">From my perspective,</span></div>
+    <div class="item"><span class="phrase">From my point of view,</span></div>
+    <div class="item"><span class="phrase">To me / For me,</span></div>
+    <div class="item"><span class="phrase">I believe that...</span></div>
+  </div>
+
+  <!-- CONNECTORS -->
+  <div class="card blue full">
+    <div class="card-label">🔗 Connectors · Từ nối cần thuộc</div>
+    <h2>Transition Words</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+      <div>
+        <div class="conn-group">
+          <div class="c-label">Thứ tự / liệt kê</div>
+          <div class="pills">
+            <div class="pill">Firstly</div>
+            <div class="pill">Secondly</div>
+            <div class="pill">Finally</div>
+            <div class="pill">In addition</div>
+            <div class="pill">Furthermore</div>
+          </div>
+        </div>
+        <div class="conn-group" style="margin-top:10px">
+          <div class="c-label">Lý do</div>
+          <div class="pills">
+            <div class="pill">because</div>
+            <div class="pill">since</div>
+            <div class="pill">as a result</div>
+            <div class="pill">therefore</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="conn-group">
+          <div class="c-label">Đối lập / nhượng bộ</div>
+          <div class="pills">
+            <div class="pill">However</div>
+            <div class="pill">Although</div>
+            <div class="pill">Admittedly</div>
+            <div class="pill">On the other hand</div>
+          </div>
+        </div>
+        <div class="conn-group" style="margin-top:10px">
+          <div class="c-label">Ví dụ</div>
+          <div class="pills">
+            <div class="pill">For example</div>
+            <div class="pill">For instance</div>
+            <div class="pill">such as</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKING RULES -->
+  <div class="card yellow">
+    <div class="card-label">🎙️ Speaking · Quy tắc vàng</div>
+    <h2>5 Điều Phải Nhớ</h2>
+    <div class="sp-rule"><div class="sp-icon">🚫</div><div>Không đọc lại nguyên câu hỏi của giám khảo</div></div>
+    <div class="sp-rule"><div class="sp-icon">✅</div><div>Dùng connectors: <strong>firstly, secondly, finally, because, when</strong></div></div>
+    <div class="sp-rule"><div class="sp-icon">✅</div><div>Cho ít nhất <strong>2 ý</strong> cho mỗi câu hỏi</div></div>
+    <div class="sp-rule"><div class="sp-icon">✅</div><div>Dùng thì đúng — hiện tại, quá khứ, tương lai</div></div>
+    <div class="sp-rule"><div class="sp-icon">⏱️</div><div>Không im lặng quá 3 giây — nói <em>"Well, I think..."</em> để câu giờ</div></div>
+  </div>
+
+  <!-- IDEA BANK -->
+  <div class="card red">
+    <div class="card-label">💡 Idea Bank · Chủ đề từ lớp</div>
+    <h2>Ý tưởng sẵn có</h2>
+    <div class="topic-row">
+      <div class="t-name">🏫 School uniforms</div>
+      <div class="t-ideas"><span>cohesion</span> · <span>reduce bullying</span> · <span>save time</span> · <span>peer pressure</span> · <span>sense of pride</span></div>
+    </div>
+    <div class="topic-row">
+      <div class="t-name">👨‍👩‍👧 Punishing children</div>
+      <div class="t-ideas"><span>learn consequences</span> · <span>don't repeat mistakes</span> vs <span>affect psychology</span> · <span>worsen behavior</span></div>
+    </div>
+    <div class="topic-row">
+      <div class="t-name">👥 Teamwork / Group work</div>
+      <div class="t-ideas"><span>learn from others</span> · <span>collaboration skills</span> · <span>more active</span> · <span>critical thinking</span> · <span>resilience</span></div>
+    </div>
+    <div class="topic-row">
+      <div class="t-name">📱 Technology in education</div>
+      <div class="t-ideas"><span>improve knowledge</span> · <span>learning resources</span> · <span>reduce cost</span> · <span>practical skills</span></div>
+    </div>
+    <div class="topic-row">
+      <div class="t-name">🍔 Fast food / Obesity</div>
+      <div class="t-ideas"><span>convenience</span> · <span>affordability</span> · <span>lack of activity</span> → <span>health problems</span></div>
+    </div>
+  </div>
+
+  <!-- SPEAKING FILLERS -->
+  <div class="card purple full">
+    <div class="card-label">🎙️ Speaking · Câu cứu nguy</div>
+    <h2>Khi Bí — Dùng Ngay</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="tpl"><span class="label">Câu giờ</span>"Well, that's an interesting question..."<br>"Let me think about that for a moment..."</div>
+      <div class="tpl"><span class="label">Khi chưa chắc</span>"As far as I know..."<br>"I'm not entirely sure, but I believe..."</div>
+      <div class="tpl"><span class="label">Thêm ý</span>"Not only that, but also..."<br>"Another point worth mentioning is..."</div>
+      <div class="tpl"><span class="label">Kết lại</span>"Overall, I think..."<br>"In short, from my point of view..."</div>
+    </div>
+  </div>
+
+  <!-- DAY PLAN REMINDER -->
+  <div class="card green full">
+    <div class="card-label">📅 Kế hoạch · 3/6</div>
+    <h2>Timeline Ngày Mai</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:4px">
+      <div class="item"><span class="tag">07:00–09:00</span><span class="phrase">Listening warmup</span><div class="note">2–3 bài mẫu, nghe từ khóa</div></div>
+      <div class="item"><span class="tag">09:00–11:00</span><span class="phrase">Writing luyện đề</span><div class="note">Task 1: 20p · Task 2: 40p</div></div>
+      <div class="item"><span class="tag">11:00–12:00</span><span class="phrase">Speaking drill</span><div class="note">Nói to, ghi âm lại nghe</div></div>
+      <div class="item"><span class="tag">12:00–13:00</span><span class="phrase">Nghỉ + ăn trưa</span><div class="note">Không học trong giờ này</div></div>
+      <div class="item"><span class="tag">13:00–15:00</span><span class="phrase">Reading practice</span><div class="note">1 bài timed + skim/scan</div></div>
+      <div class="item"><span class="tag">15:00–16:00</span><span class="phrase">Tổng ôn nhẹ</span><div class="note">Đọc lại sheet này thôi</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>Fuu</strong> · VSTEP 4/6/2026 · You've got this 🔥
+</div>
+
+</body>
+</html>
